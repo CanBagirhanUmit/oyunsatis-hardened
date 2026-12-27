@@ -1,0 +1,13 @@
+# Allowlist: everything stays out of the build unless named here.
+*
+!*.php
+!*.css
+!*.woff
+!*.woff2
+!includes
+!js
+!photos
+!uploads
+!useruploads
+!docker/php/hardened.ini
+!docker/apache/zz-hardening.conf

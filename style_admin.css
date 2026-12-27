@@ -1,0 +1,285 @@
+/* Admin panel only; loaded after style.css. */
+
+body.admin {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.admin-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: 100vh;
+  padding: 24px 16px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: #0f0a1b;
+}
+
+.admin-side .brand {
+  padding-inline: 8px;
+}
+
+.admin-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-nav a {
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-nav a:hover,
+.admin-nav a[aria-current] {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.nav-count,
+.tab-count {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 11px;
+  background: var(--surface-raised);
+  font-size: 0.8rem;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Something is waiting for the admin. */
+.nav-count {
+  margin-left: 6px;
+  background: var(--warn);
+  color: var(--bg);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabs a {
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tabs a:hover,
+.tabs a[aria-current] {
+  border-color: var(--accent-text);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.tabs a[aria-current] .tab-count {
+  background: var(--accent);
+}
+
+.admin-side-end {
+  display: grid;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.admin-side .lang-switch {
+  justify-self: center;
+}
+
+.admin-main {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  max-width: 1500px;
+  padding: 32px clamp(16px, 2.5vw, 40px) 64px;
+}
+
+.admin-main > * {
+  min-width: 0;
+}
+
+.admin-main .table-scroll {
+  padding: 8px 12px;
+}
+
+.admin-main td {
+  font-size: 0.925rem;
+}
+
+.admin-main td strong,
+.admin-main td small {
+  display: block;
+}
+
+/* Long names and addresses wrap; short values such as prices stay whole. */
+.admin-main td strong,
+.admin-main td small {
+  max-width: 230px;
+  overflow-wrap: break-word;
+}
+
+.admin-main td small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.admin-main td .btn,
+.dates,
+.nowrap {
+  white-space: nowrap;
+}
+
+td .avatar,
+td .thumb {
+  display: block;
+  flex: none;
+}
+
+.thumb {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.message-text {
+  min-width: 320px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.review-cell {
+  width: 50%;
+  min-width: 200px;
+}
+
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.row-actions .btn {
+  width: 100%;
+}
+
+/* Two by two: the decision above, editing and deleting below. */
+.review-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+  gap: 8px;
+}
+
+.review-actions .btn {
+  width: 100%;
+}
+
+.review-actions > :first-child:nth-last-child(3) {
+  grid-column: 1 / -1;
+}
+
+.btn-approve {
+  border-color: #2c6b4d;
+  background: #0f2a20;
+  color: var(--ok);
+}
+
+.btn-approve:hover {
+  background: #174432;
+  box-shadow: none;
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-form {
+  display: flex;
+  gap: 8px;
+}
+
+.status-form select {
+  width: 140px;
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 0.875rem;
+}
+
+.admin-form {
+  width: 100%;
+  max-width: 640px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 20px;
+}
+
+.stat {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.stat:hover {
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 26px var(--glow);
+}
+
+.stat-waiting {
+  border-color: var(--warn);
+}
+
+.stat strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font: 2.6rem/1 var(--display);
+}
+
+/* Keeps the whole orders and reviews tables in view next to the menu. */
+@media (max-width: 1560px) {
+  .status-form,
+  .row-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 1400px) {
+  .admin-main th,
+  .admin-main td {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 1000px) {
+  body.admin {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .admin-side {
+    position: static;
+    height: auto;
+  }
+}
