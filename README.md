@@ -19,8 +19,33 @@ and black-box **audit**, working **exploits** for the findings, full **remediati
 | ![Game catalog](docs/screenshots/catalog.jpg) | ![Game detail page](docs/screenshots/game-detail.jpg) |
 | **Cart** | **Admin panel** |
 | ![Shopping cart](docs/screenshots/cart.jpg) | ![Active orders in the admin panel](docs/screenshots/admin-orders.jpg) |
-| **In English, before the order has shipped** | **Login** |
-| ![Game page in English with reviews locked](docs/screenshots/game-detail-english.jpg) | ![Login page](docs/screenshots/login.jpg) |
+| **In Turkish, before the order has shipped** | **Login** |
+| ![Game page in Turkish with reviews locked](docs/screenshots/game-detail-turkish.jpg) | ![Login page](docs/screenshots/login.jpg) |
+
+## What Changed From the Original Site
+
+This project started as a legacy PHP/MySQL student storefront with outdated habits: raw database queries,
+unprotected admin pages, unvalidated file uploads, and a rigid interface that forced visitors to log in before
+they could even browse. Rather than patching it superficially, the entire application was rebuilt around
+security, usability, and real-world reliability.
+
+- **Open, Modern Storefront (No Login Wall):** Previously, visitors hit a login screen immediately. Now anyone
+  can browse the catalog, use live search suggestions, and switch smoothly between **Turkish and English** on
+  every page, including the admin dashboard.
+- **Safer Checkout & Real Role Separation:** Checkout now supports one-time card payments where card numbers are
+  masked and security codes (CVC) are never stored or logged. Customer accounts and the admin panel run on
+  completely separate sessions, so a regular account can never cross into administrative access.
+- **Verified Reviews & Two-Layer Moderation:** Only customers whose order has actually shipped can leave a review.
+  Every submission is checked first by an automated profanity and spam filter, then reviewed by an admin before
+  going public — including checks that stop users from sneaking offensive names or edits through after approval.
+- **Closed Real-World Attack Paths:** Eliminated the classic web flaws present in the original codebase — database
+  tampering, script injection, forged requests, accessing other users' orders or profiles, and malicious file
+  uploads — while protecting the new language switch against deceptive redirects and locking down Apache, PHP, and
+  MariaDB to strict least-privilege defaults.
+- **Battle-Tested Under Stress:** A final adversarial security pass caught and fixed five subtle concurrency and
+  logic flaws (such as concurrent password-change races, stock overselling during admin edits, and checkout
+  deadlocks). Every feature and fix is now backed by **477 automated tests** running against the live Docker
+  stack, and a separate browser check found no console or security policy errors.
 
 ## How the project progressed
 
@@ -43,7 +68,8 @@ and black-box **audit**, working **exploits** for the findings, full **remediati
 - **Reviews:** only customers whose order of a game has been shipped (`Gönderildi`) can review it: 1 to 5
   stars and a comment, one review per game, which they can edit or delete.
 - **Review moderation, in two layers:** a content filter rejects Turkish and English profanity, slurs and
-  links, also when they are disguised (`s1kt1r`, `f.u.c.k`, `siiiik`). Everything else waits for an admin.
+  links, also when they are disguised with leetspeak, separators or repeated letters (the way `word` becomes
+  `w0rd`, `w.o.r.d` or `woooord`). Everything else waits for an admin.
   Only approved reviews are public or count towards the average, and every edit starts over. Authors see
   whether their review is pending, approved or rejected.
 - **Turkish and English:** a `TR | EN` switch in the header, on the login cards and in the admin menu
