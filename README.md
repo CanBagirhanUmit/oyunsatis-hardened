@@ -228,3 +228,8 @@ style*.css    Storefront styles, and additions for the admin panel
 docker/       Apache, PHP and database configuration
 tests/        The pytest suite
 ```
+
+
+## License
+
+Code is MIT-licensed; third-party fonts and demo assets remain under their respective licenses.
